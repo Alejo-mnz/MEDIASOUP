@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet UI</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="meeting-info">
+            <div class="meeting-avatar">VM</div>
+            <div>
+                <h1>Reunión de Equipo</h1>
+                <p id="participantsCount">0 participantes</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            Conectado
+        </div>
+    </header>
+
+    <!-- VIDEO GRID -->
+    <main class="video-grid" id="videoGrid"></main>
+
+    <!-- FOOTER -->
+    <footer class="footer-controls">
+
+        <div class="left-controls">
+            <button class="control-btn" id="micButton">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <button class="control-btn" id="cameraButton">
+                <i class="fa-solid fa-video"></i>
+            </button>
+
+            <button class="control-btn" id="screenButton">
+                <i class="fa-solid fa-desktop"></i>
+            </button>
+        </div>
+
+        <div class="center-controls">
+            <button class="control-pill" id="chatToggle">
+                <i class="fa-regular fa-message"></i>
+                Chat
+            </button>
+
+            <button class="control-pill" id="participantsToggle">
+                <i class="fa-solid fa-users"></i>
+                Participantes
+            </button>
+            <div class="status-picker" id="statusPicker">
+                <button class="status-dot-btn neutral selected" data-status="neutral" title="Sin estado"></button>
+                <button class="status-dot-btn green" data-status="green" title="Voy bien"></button>
+                <button class="status-dot-btn yellow" data-status="yellow" title="Tengo una duda"></button>
+                <button class="status-dot-btn red" data-status="red" title="Necesito ayuda"></button>
+            </div>
+        </div>
+
+        <div class="right-controls">
+            <button type="button" class="leave-btn" id="leaveButton">
+                <i class="fa-solid fa-phone"></i>
+                Salir
+            </button>
+        </div>
+
+    </footer>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2 id="sidebarTitle">Chat</h2>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="chat-panel" id="chatPanel">
+            <div class="messages" id="messages"></div>
+
+            <div class="chat-input-container">
+                <input type="text" id="messageInput" placeholder="Escribe un mensaje...">
+                <button id="sendMessage">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="participants-panel" id="participantsPanel">
+            <div class="participants-list" id="participantsList"></div>
+        </div>
+
+    </aside>
+
+    <!-- SOCKET.IO -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <!-- MEDIASOUP CLIENT (FIXED) -->
+    <script type="module">
+        import * as mediasoupClient from "https://esm.sh/mediasoup-client@3.6.45";
+
+        window.mediasoupClient = mediasoupClient;
+
+        console.log("mediasoup-client listo:", mediasoupClient);
+    </script>
+
+    <!-- APP -->
+    <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>
